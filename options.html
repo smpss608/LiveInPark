@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>插件设置</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --fg: #111;
+        --muted: #666;
+        --bg: #fff;
+        --card: #f6f7f9;
+        --border: #d6d8dd;
+        --accent: #2563eb;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --fg: #eaeaea;
+          --muted: #a3a3a3;
+          --bg: #0b0f17;
+          --card: #0f172a;
+          --border: #24324a;
+          --accent: #60a5fa;
+        }
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+      }
+      .wrap {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      .title {
+        font-size: 18px;
+        font-weight: 700;
+        margin: 0 0 6px;
+      }
+      .desc {
+        margin: 0 0 16px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .card {
+        border: 1px solid var(--border);
+        background: var(--card);
+        border-radius: 10px;
+        padding: 14px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 180px 1fr;
+        gap: 12px;
+        padding: 10px 0;
+        border-top: 1px solid color-mix(in srgb, var(--border), transparent 40%);
+      }
+      .row:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .label {
+        font-weight: 600;
+        font-size: 13px;
+      }
+      .hint {
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 4px;
+        line-height: 1.4;
+      }
+      .ctrl {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      input[type="number"] {
+        width: 140px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: color-mix(in srgb, var(--bg), transparent 0%);
+        color: var(--fg);
+        outline: none;
+      }
+      input[type="url"] {
+        width: 520px;
+        max-width: 100%;
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: color-mix(in srgb, var(--bg), transparent 0%);
+        color: var(--fg);
+        outline: none;
+      }
+      input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+      }
+      button {
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--fg);
+        cursor: pointer;
+      }
+      button.primary {
+        border-color: color-mix(in srgb, var(--accent), transparent 40%);
+        background: color-mix(in srgb, var(--accent), transparent 85%);
+      }
+      .status {
+        margin-top: 10px;
+        font-size: 12px;
+        color: var(--muted);
+        min-height: 16px;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1 class="title">插件设置</h1>
+      <p class="desc">
+        这里可以开启/关闭插件功能，并配置“消息推送”。
+        <br />
+        提醒：修改开关后，已打开的购票页面建议刷新一次再继续操作。
+      </p>
+
+      <div class="card">
+        <div class="row">
+          <div>
+            <div class="label">选座延时 (ms)</div>
+            <div class="hint">点击座位时的基础延迟 + 随机偏移。</div>
+          </div>
+          <div class="ctrl">
+            <input id="delayMs" type="number" min="0" max="5000" placeholder="基础延迟(ms)" style="width: 100px;" />
+            <span class="hint">+</span>
+            <input id="clickJitterMs" type="number" min="0" max="5000" placeholder="随机偏移(ms)" style="width: 100px;" />
+            <span class="hint">ms</span>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <div class="label">自动换区</div>
+            <div class="hint">未找到座位时，自动切换到其他分区。</div>
+          </div>
+          <div class="ctrl">
+            <label class="ctrl"><input id="switchEnabled" type="checkbox" />启用</label>
+            <input id="switchIntervalSec" type="number" min="1" max="60" placeholder="间隔(秒)" style="width: 80px;" />
+            <span class="hint">秒 + </span>
+            <input id="switchJitterMs" type="number" min="0" max="5000" placeholder="随机偏移(ms)" style="width: 100px;" />
+            <span class="hint">ms</span>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <div class="label">指定区域 ID</div>
+            <div class="hint">仅在这些区域之间循环换区（逗号分隔，如：RGN001,RGN002）。留空则全区分循环。</div>
+          </div>
+          <div class="ctrl">
+            <input id="switchTargetBlocks" type="text" placeholder="RGN001, RGN002..." style="width: 320px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--fg); outline: none;" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <div class="label">总开关</div>
+            <div class="hint">开启后插件才会在目标页面工作；关闭后不再工作（已打开页面建议刷新）。</div>
+          </div>
+          <div class="ctrl">
+            <label class="ctrl"><input id="enabled" type="checkbox" />启用</label>
+            <button id="save" class="primary">保存</button>
+            <button id="reset">恢复默认</button>
+          </div>
+        </div>
+
+        <div class="status" id="status"></div>
+      </div>
+
+      <div class="card" style="margin-top: 12px">
+        <div class="row">
+          <div>
+            <div class="label">消息推送（Webhook）</div>
+            <div class="hint">
+              当排队结束，进入选日期或选座页面，会进行推送：<b>“排队已完成，请开始进行选票”</b>。
+            </div>
+          </div>
+          <div class="ctrl">
+            <span class="hint mono">Webhook URL 需以 https:// 开头</span>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <div class="label">飞书（Feishu）</div>
+            <div class="hint">开启后会向该地址推送消息。建议先点“测试发送”确认可用。</div>
+          </div>
+          <div class="ctrl">
+            <label class="ctrl"><input id="pushFeishuEnabled" type="checkbox" />启用</label>
+            <input id="pushFeishuWebhookUrl" type="url" placeholder="https://..." />
+            <button id="pushFeishuTest">测试发送</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <div class="label">Discord</div>
+            <div class="hint">开启后会向该地址推送消息。建议先点“测试发送”确认可用。</div>
+          </div>
+          <div class="ctrl">
+            <label class="ctrl"><input id="pushDiscordEnabled" type="checkbox" />启用</label>
+            <input id="pushDiscordWebhookUrl" type="url" placeholder="https://..." />
+            <button id="pushDiscordTest">测试发送</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="options.js"></script>
+  </body>
+</html>
+

@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "NOL Tickets Plugin",
+  "version": "0.1.0",
+  "description": "仅供测试使用，实际使用完全为个人行为，请自负后果。",
+  "permissions": ["storage", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "NOL Tickets Plugin"
+  },
+  "minimum_chrome_version": "102"
+}
